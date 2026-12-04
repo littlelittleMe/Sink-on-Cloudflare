@@ -1,0 +1,52 @@
+# ============================================================
+#  Sink 自动更新 · GitHub Actions 方案
+#  作用：每天自动把上游 miantiao-me/Sink 的最新代码同步到你的 fork，
+#        Cloudflare Workers Builds 随即自动构建并部署到 littlem.qzz.io
+#
+#  使用方法（一次性）：
+#   1. 打开你的仓库 littlelittleMe/Sink-on-Cloudflare
+#   2. 顶部点 Actions 标签页 → 左边点 "I understand, enable my workflows"（启用）
+#   3. 新建文件 .github/workflows/sync-upstream.yml，把本文件内容粘进去，提交
+#
+#  说明：不需要配置任何 Token —— 用的是仓库自带的 GITHUB_TOKEN
+# ============================================================
+name: 自动同步上游更新
+
+on:
+  schedule:
+    # 每天 UTC 02:17（= 北京时间 10:17），避开整点高峰
+    - cron: '17 2 * * *'
+  workflow_dispatch: # 也可以在 Actions 页面手动点 "Run workflow" 立刻同步一次
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sink-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步上游并触发部署
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取上游最新代码
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: 合并上游 master
+        run: |
+          git remote add upstream https://github.com/miantiao-me/Sink.git
+          git fetch upstream master
+          git merge --no-edit upstream/master || {
+            echo "::error::合并上游出现冲突，请到 GitHub 上手动解决"
+            exit 1
+          }
+          git push origin master
+
+      - name: 汇报同步结果
+        run: |
+          echo "已同步上游提交：$(git rev-parse --short HEAD)"
+          echo "Cloudflare 会自动开始构建部署，通常 4-10 分钟完成。"
