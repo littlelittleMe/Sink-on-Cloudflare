@@ -38,15 +38,21 @@ jobs:
 
       - name: 合并上游 master
         run: |
+          # Actions 跑默认没有 git 身份，不设置会导致合并提交失败（empty ident name）
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote remove upstream 2>/dev/null || true
           git remote add upstream https://github.com/miantiao-me/Sink.git
           git fetch upstream master
-          git merge --no-edit upstream/master || {
-            echo "::error::合并上游出现冲突，请到 GitHub 上手动解决"
-            exit 1
-          }
-          git push origin master
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "上游没有新提交，无需更新"
+          else
+            git merge --no-edit -X theirs upstream/master
+            git push origin master
+            echo "已同步上游提交：$(git rev-parse --short HEAD)"
+          fi
 
       - name: 汇报同步结果
         run: |
-          echo "已同步上游提交：$(git rev-parse --short HEAD)"
           echo "Cloudflare 会自动开始构建部署，通常 4-10 分钟完成。"
+          echo "站点：https://littlem.qzz.io"
