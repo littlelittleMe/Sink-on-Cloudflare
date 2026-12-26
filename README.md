@@ -41,7 +41,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F69652?style=flat&logo=cloudflareworkers&logoColor=white)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat)
 
-![Hero](./public/image.png)
+![Sink analytics dashboard](./docs/public/images/sink.cool_dashboard.png)
 
 ---
 
@@ -56,7 +56,7 @@
 - **📱 Smart Routing:** Redirect visitors automatically by device (iOS / Android) or country.
 - **🖼️ Custom Social Previews & QR Codes:** Customize OpenGraph cards and generate styled QR codes for sharing.
 - **🛡️ Team Ready & Portable:** Protect your dashboard with a site token or Cloudflare Access SSO, check broken links in bulk, import/export JSON, and export analytics to CSV.
-- **🌐 Multi-language:** Built-in localization across 11 languages for both the dashboard and redirect pages.
+- **🌐 Multi-language:** Built-in localization across 12 languages for both the dashboard and redirect pages.
 
 > [!TIP]
 > **Who is Sink for?**
@@ -69,12 +69,22 @@
 
 ## 📱 Clients & Integrations
 
-Use your self-hosted Sink instance from anywhere:
+Use your self-hosted Sink instance from anywhere.
 
-- **Web Dashboard** — Full link management, deep analytics, 3D live globe, broken-link checker, and backup/migration tools.
-- **Mobile App (iOS & Android)** — Shorten links from the Share Sheet or clipboard, inspect mobile charts, and manage multiple instances. [App Guide](./app/README.md) · [App Store](https://apps.apple.com/us/app/sink-link-shortener/id6824786849)
-- **Official Browser Extension (Chrome, Edge, Arc & Firefox)** — Shorten the active tab in one click, browse links and click trends in the side panel, or use keyboard shortcuts (`Alt+Shift+S` / `Alt+Shift+L`). [Extension Guide](./extension/README.md)
-- **Community Ecosystem** — [Raycast-Sink](https://github.com/foru17/raycast-sink) · [Apple Shortcuts](https://s.search1api.com/sink001) · [Sink Tool](https://github.com/zhuzhuyule/sink-extension) · [Sink Quick Shorten](https://chromewebstore.google.com/detail/sink-quick-shorten/emlojomjpenjgkaphajcokijobpkejih)
+### Official
+
+Join [sink-android-testers](https://groups.google.com/g/sink-android-testers) before installing the Android app.
+
+| <a href="https://sink.cool/ios"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/devicon/apple.svg?height=40&color=%23ffffff" /><img alt="iOS" src="https://api.iconify.design/devicon/apple.svg?height=40" height="40" /></picture></a> | <a href="https://sink.cool/android"><img alt="Android" src="https://api.iconify.design/devicon/android.svg?height=40" height="40" /></a> | <a href="https://sink.cool/chrome"><img alt="Chrome, Edge, Arc & Firefox" src="https://api.iconify.design/devicon/chrome.svg?height=40" height="40" /></a> |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                                                                                                                        [App Store](https://sink.cool/ios)                                                                                                                        |                                                 [Google Play](https://sink.cool/android)                                                 |                                                        [Chrome Web Store](https://sink.cool/chrome)                                                        |
+
+### Community
+
+- [Raycast-Sink](https://github.com/foru17/raycast-sink) — Raycast extension
+- [Apple Shortcuts](https://s.search1api.com/sink001) — Apple Shortcuts
+- [Sink Tool](https://github.com/zhuzhuyule/sink-extension) — Browser extension
+- [Sink Quick Shorten](https://chromewebstore.google.com/detail/sink-quick-shorten/emlojomjpenjgkaphajcokijobpkejih) — Chrome extension
 
 ## 🪧 Live Demo
 
@@ -86,7 +96,6 @@ Site Token: SinkCool
 
 <details>
   <summary><b>Screenshots</b></summary>
-  <img alt="Analytics" src="./docs/public/images/sink.cool_dashboard.png"/>
   <img alt="Links" src="./docs/public/images/sink.cool_dashboard_links.png"/>
   <img alt="Link Analytics" src="./docs/public/images/sink.cool_dashboard_link_slug.png"/>
   <img alt="Realtime" src="./docs/public/images/sink.cool_dashboard_realtime.png"/>
